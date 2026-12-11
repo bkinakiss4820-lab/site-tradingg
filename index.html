@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Desk | Analyse des marchés</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #0b0f1a; color: #e6e9f0; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #111827; border-bottom: 1px solid #1f2937; position: sticky; top: 0; z-index: 10; }
+  header h1 { font-size: 20px; color: #22c55e; }
+  nav a { color: #9ca3af; text-decoration: none; margin-left: 20px; font-size: 14px; }
+  nav a:hover { color: #fff; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 18px; margin-bottom: 14px; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; overflow: hidden; }
+  .tall { height: 460px; }
+  .medium { height: 380px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs button { background: #1f2937; color: #cbd5e1; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .tabs button.active { background: #22c55e; color: #052e16; font-weight: 600; }
+  .risk { font-size: 12px; color: #6b7280; text-align: center; padding: 24px; border-top: 1px solid #1f2937; }
+  @media (max-width: 640px) { header { flex-direction: column; gap: 8px; } nav a { margin: 0 8px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Trading Desk</h1>
+  <nav>
+    <a href="#apercu">Aperçu</a>
+    <a href="#graphiques">Graphiques</a>
+    <a href="#calendrier">Calendrier</a>
+    <a href="#actualites">Actualités</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="apercu">
+    <h2>Aperçu des marchés</h2>
+    <div class="card" style="height:110px">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+        {
+          "symbols": [
+            {"proName": "BITSTAMP:BTCUSD", "title": "Bitcoin"},
+            {"proName": "FX:EURUSD", "title": "EUR/USD"},
+            {"proName": "OANDA:XAUUSD", "title": "Or"},
+            {"proName": "TVC:USOIL", "title": "Pétrole"},
+            {"proName": "CAPITALCOM:US500", "title": "S&P 500"},
+            {"proName": "CAPITALCOM:US100", "title": "Nasdaq 100"}
+          ],
+          "colorTheme": "dark", "locale": "fr", "isTransparent": true, "displayMode": "adaptive"
+        }
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphiques">
+    <h2>Graphiques d'analyse</h2>
+    <div class="tabs" id="tabs">
+      <button class="active" data-symbol="BITSTAMP:BTCUSD">Bitcoin</button>
+      <button data-symbol="FX:EURUSD">EUR/USD</button>
+      <button data-symbol="FX:GBPUSD">GBP/USD</button>
+      <button data-symbol="FX:USDJPY">USD/JPY</button>
+      <button data-symbol="CAPITALCOM:US500">S&P 500</button>
+      <button data-symbol="CAPITALCOM:US100">Nasdaq 100</button>
+      <button data-symbol="OANDA:XAUUSD">Or</button>
+      <button data-symbol="TVC:USOIL">Pétrole</button>
+    </div>
+    <div class="card tall" id="chart"></div>
+  </section>
+
+  <section id="calendrier">
+    <h2>Calendrier économique</h2>
+    <div class="card tall">
+      <div class="tradingview-widget-container" style="height:100%">
+        <div class="tradingview-widget-container__widget" style="height:100%"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+        {
+          "colorTheme": "dark", "isTransparent": true, "locale": "fr",
+          "importanceFilter": "-1,0,1", "width": "100%", "height": "100%"
+        }
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section id="actualites">
+    <h2>Actualités</h2>
+    <div class="card tall">
+      <div class="tradingview-widget-container" style="height:100%">
+        <div class="tradingview-widget-container__widget" style="height:100%"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+        {
+          "feedMode": "market", "market": "crypto", "colorTheme": "dark",
+          "isTransparent": true, "displayMode": "regular", "locale": "fr",
+          "width": "100%", "height": "100%"
+        }
+        </script>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="risk">
+  Les informations affichées sont fournies à titre indicatif et ne constituent pas un conseil en investissement. Le trading comporte un risque de perte en capital.
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  function loadChart(symbol) {
+    document.getElementById('chart').innerHTML = '';
+    new TradingView.widget({
+      container_id: 'chart', symbol: symbol, interval: '60', timezone: 'Europe/Zurich',
+      theme: 'dark', style: '1', locale: 'fr', autosize: true,
+      hide_side_toolbar: false, allow_symbol_change: true
+    });
+  }
+  document.querySelectorAll('#tabs button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      loadChart(btn.dataset.symbol);
+    });
+  });
+  loadChart('BITSTAMP:BTCUSD');
+</script>
+
+</body>
+</html>
